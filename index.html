@@ -132,6 +132,8 @@
     .hero-subtitle {
       font-size: 1.05rem; color: var(--text-muted); max-width: 640px;
       line-height: 1.75; font-weight: 300; margin-bottom: 2.5rem;
+      text-wrap: pretty;  /* avoid a single word on the last line */
+      text-align: justify;  /* even edges on wide screens; centered on phones (see Responsive) */
       opacity: 0; animation: fadeUp 0.5s 0.45s forwards;
     }
     .hero-links {
@@ -177,7 +179,7 @@
       background: var(--bg-alt); border-radius: 8px; color: var(--text-muted); font-size: 0.9rem;
     }
     .edu-card .thesis strong { color: var(--text); font-weight: 500; }
-    .edu-meta { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.6rem; font-size: 0.82rem; color: var(--text-light); }
+    .edu-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; margin-bottom: 0.6rem; font-size: 0.82rem; color: var(--text-light); }
     .chip {
       font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
       padding: 0.2rem 0.55rem; border-radius: 6px; color: var(--accent); background: var(--accent-light);
@@ -279,7 +281,7 @@
       .hero-inner { padding: 3rem 1.5rem; flex-direction: column-reverse; gap: 2rem; text-align: center; }
       .hero-photo { width: 160px; height: 160px; }
       .hero-chip { margin-left: auto; margin-right: auto; }
-      .hero-subtitle { margin-left: auto; margin-right: auto; }
+      .hero-subtitle { margin-left: auto; margin-right: auto; text-align: center; }
       .hero h1 { font-size: 2.2rem; }
       section { padding: 3.5rem 0; }
       .container { padding: 0 1.5rem; }
@@ -289,6 +291,7 @@
       .hero-links { flex-direction: column; align-items: center; }
       .award-item { grid-template-columns: 1fr; gap: 0.3rem; }
     }
+      .edu-meta .chip { white-space: nowrap; }
   </style>
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
@@ -317,7 +320,7 @@
         <div class="hero-chip"><span class="dot"></span> EPFL &middot; IC &middot; Processor Architecture Lab</div>
         <h1>Mohamed M.<br>Shahawy</h1>
         <p class="hero-subtitle">
-          Mohamed M. Shahawy is a computer science PhD candidate at EPFL, supervised by <a href="https://people.epfl.ch/paolo.ienne" target="_blank" rel="noopener">Prof.&nbsp;Paolo&nbsp;Ienne</a> in the Processor Architecture Lab. His research centers on building a complete, open-source hardware&#8211;software stack for task-level parallel computing on FPGAs, spanning architecture design, multi-FPGA scaling, and compiler automation. His work addresses the efficient execution of irregular, control-dominated algorithms&#8212;such as graph analytics and recursive computations&#8212;that today run almost exclusively on general-purpose CPUs, with few energy-efficient or specialized acceleration alternatives available. He has published at IEEE FCCM, ACM FPGA, and IEEE FPL, and received a Best Paper Award nomination at FCCM 2024. He holds a BSc in computer engineering with highest honors from the American University in Cairo.
+          Mohamed M. Shahawy is a computer science PhD candidate at EPFL, supervised by <a href="https://people.epfl.ch/paolo.ienne" target="_blank" rel="noopener">Prof.&nbsp;Paolo&nbsp;Ienne</a> in the Processor Architecture Lab. His research centers on building a complete, open-source hardware&#8211;software stack for task-level parallel computing on FPGAs, spanning architecture design, multi-FPGA scaling, and compiler automation. His work addresses the efficient execution of irregular, control-dominated algorithms&#8212;such as graph analytics and recursive computations&#8212;that today run almost exclusively on general-purpose CPUs, with few energy-efficient or specialized acceleration alternatives available. He has published at IEEE FCCM, ACM FPGA, and IEEE FPL, and received Best Paper Award nominations at FCCM 2024 and FCCM 2026. He holds a BSc in computer engineering with highest honors from the American University in&nbsp;Cairo.
         </p>
         <div class="hero-links">
         <a class="hero-link" href="mailto:Mohamed.Shahawy&#64;epfl.ch">
@@ -356,12 +359,12 @@
         <div class="card edu-card reveal">
           <div class="edu-meta">
             <span class="chip">In progress</span>
-            <span>Expected Spring 2027</span>
+            <span>Expected Summer 2027 &#8211; Fall 2028</span>
           </div>
           <div class="degree">PhD in Computer Science</div>
           <div class="institution">EPFL &#8212; IC School</div>
           <div class="thesis">
-            <strong>Thesis:</strong> A Hardware&#8211;Software Stack for Task-Level Parallel Computing on FPGAs<br>
+            <strong>Thesis:</strong> A Hardware&#8211;Software Stack for Task Parallel Computing on FPGAs<br>
             <strong>Supervisor:</strong> Prof. Paolo Ienne
           </div>
         </div>
@@ -395,7 +398,12 @@
           <div>
             <div class="pub-title">NetCilk: Extending Task-Level Parallelism Seamlessly across FPGAs</div>
             <div class="pub-authors"><span class="me">Mohamed Shahawy</span>, Canberk S&#246;nmez, and Paolo Ienne</div>
-            <div class="pub-venue">To appear in Proc. 34th IEEE FCCM, Atlanta, GA, May 2026</div>
+            <div class="pub-venue">Proc. 34th IEEE FCCM, Atlanta, GA, May 2026</div>
+            <div class="pub-links">
+              <span class="badge-award">&#9733; Best Paper Award Nominee</span>
+              <a class="badge-link" href="https://www.epfl.ch/labs/lap/wp-content/uploads/2026/06/ShahawyMay26-NetCilk-Extending-Task-Level-Parallelism-Seamlessly-across-FPGAs-FCCM26.pdf" target="_blank" rel="noopener">pdf</a>
+              <a class="badge-link" href="https://github.com/EPFL-LAP/HardCilk/tree/fccm26-netcilk-hardware" target="_blank" rel="noopener">artifacts</a>
+            </div>
           </div>
         </div>
         <div class="card pub-card reveal">
@@ -432,6 +440,7 @@
               <a class="badge-link" href="https://www.epfl.ch/labs/lap/wp-content/uploads/2024/05/ShahawyMay24-HardCilk-Cilk-like-Task-Parallelism-for-FPGAs-FCCM.pdf" target="_blank" rel="noopener">pdf</a>
               <a class="badge-link" href="https://ieeexplore.ieee.org/document/10653633/" target="_blank" rel="noopener">ieee</a>
               <a class="badge-link" href="https://github.com/EPFL-LAP/HardCilk" target="_blank" rel="noopener">code</a>
+              <a class="badge-link" href="https://www.youtube.com/watch?v=1EjEUD5sPpg" target="_blank" rel="noopener">video</a>
             </div>
           </div>
         </div>
@@ -440,7 +449,7 @@
           <div>
             <div class="pub-title">FlexiMem: Flexible Shared Virtual Memory for PCIe-attached FPGAs</div>
             <div class="pub-authors">Canberk S&#246;nmez, <span class="me">Mohamed Shahawy</span>, Cemalettin Belentepe, and Paolo Ienne</div>
-            <div class="pub-venue">Proc. 33rd FPL, Torino, Italy, Sep 2024</div>
+            <div class="pub-venue">Proc. 34th FPL, Torino, Italy, Sep 2024</div>
             <div class="pub-links">
               <a class="badge-link" href="https://www.epfl.ch/labs/lap/wp-content/uploads/2024/09/SonmezSep24-FlexiMem-Flexible-Shared-Virtual-Memory-for-PCIe-attached-FPGAs-FPL24.pdf" target="_blank" rel="noopener">pdf</a>
             </div>
@@ -540,7 +549,7 @@
           <div class="super-period">2025</div>
           <div class="super-name">Julien De Castelnau</div>
           <div class="super-type">Master Semester Project</div>
-          <div class="super-desc">Developed parts of the OpenCilk to HardCilk compiler. Currently: incoming PhD student at MIT.</div>
+          <div class="super-desc">Developed parts of the OpenCilk to HardCilk compiler. Currently: PhD student at MIT.</div>
         </div>
         <div class="card reveal">
           <div class="super-period">2023 &#8212; 2024</div>
@@ -561,6 +570,10 @@
         <span class="line"></span>
       </div>
       <div class="awards-grid">
+        <div class="card award-item reveal">
+          <div class="award-year">2026</div>
+          <div class="award-text"><strong>Best Paper Award Nominee</strong> at the 34th IEEE FCCM.</div>
+        </div>
         <div class="card award-item reveal">
           <div class="award-year">2024</div>
           <div class="award-text"><strong>Best Paper Award Nominee</strong> at the 32nd IEEE FCCM.</div>
@@ -598,7 +611,8 @@
         <div class="service-item">ACM Transactions on Architecture and Code Optimization (TACO), 2026</div>
         <div class="service-category" style="margin-top: 1rem;">Secondary Reviewer</div>
         <div class="service-item">IEEE FCCM (2024&#8211;2025)</div>
-        <div class="service-item">ACM ISFPGA (2023&#8211;2026)</div>
+        <div class="service-item">ACM ISFPGA (2023&#8211;2027)</div>
+        <div class="service-item">IEEE IPDPS (2027)</div>
       </div>
     </div>
   </section>
